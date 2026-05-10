@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "lib": ["esnext"],
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "extends": "@bassist/tsconfig/base.json",
+  "include": [
+    "*.config.js",
+    "*.config.ts",
+    "scripts/**/*.mjs",
+    "scripts/**/*.ts"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "cSpell.words": [
+    "bassist",
+    "commitlint",
+    "frontmatter",
+    "oxfmt",
+    "Oxlint",
+    "Peiquan",
+    "PRDs",
+    "tsgolint"
+  ],
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "always",
+    "source.fixAll.oxc": "always",
+    "source.fixAll.prettier": "always"
+  },
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "eslint.format.enable": true,
+  "eslint.useFlatConfig": true,
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact",
+    "json",
+    "jsonc"
+  ],
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "package.json": ".eslint*, eslint*, .oxlint*, oxlint*, oxfmt*, .prettier*, .editorconfig, commitlint.config.js, tsconfig.json, .gitignore, pnpm-lock.yaml, CONTRIBUTING.md",
+    "tsconfig.json": "tsconfig.*.json"
+  },
+  "oxc.typeAware": false,
+  "prettier.configPath": "./.prettierrc.js"
+}

@@ -1,0 +1,52 @@
+{
+  "name": "bassist-skills",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Agent Skills companion to Bassist, maintaining reusable AI workflows, prompts, and operating procedures.",
+  "license": "MIT",
+  "author": "chengpeiquan <chengpeiquan@chengpeiquan.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chengpeiquan/bassist-skills"
+  },
+  "type": "module",
+  "scripts": {
+    "validate:skills": "node scripts/validate-all.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "pnpm run lint:oxlint && pnpm run lint:eslint",
+    "lint:oxlint": "oxlint .",
+    "lint:eslint": "pnpm exec eslint .",
+    "format": "oxfmt .",
+    "format:check": "oxfmt . --check",
+    "format:prettier": "prettier --write .",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@bassist/eslint-config": "^0.5.0",
+    "@bassist/oxc-integration": "^0.2.0",
+    "@bassist/tsconfig": "^0.1.1",
+    "@commitlint/cli": "^20.5.3",
+    "@commitlint/config-conventional": "^20.5.3",
+    "@commitlint/types": "^20.5.0",
+    "@types/node": "^25.6.0",
+    "eslint": "^10.2.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
+    "oxfmt": "^0.47.0",
+    "oxlint": "^1.62.0",
+    "oxlint-tsgolint": "^0.22.1",
+    "prettier": "^3.8.3",
+    "typescript": "^6.0.3"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,mjs,cjs}": [
+      "oxfmt --write",
+      "oxlint --fix",
+      "pnpm exec eslint --fix"
+    ],
+    "*.{md,yml,yaml,json,jsonc}": [
+      "oxfmt --write"
+    ]
+  },
+  "packageManager": "pnpm@10.33.2"
+}
