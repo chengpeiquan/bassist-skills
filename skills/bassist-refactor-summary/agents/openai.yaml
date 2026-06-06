@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Bassist Refactor Summary'
+  short_description: 'Write concise engineering refactor summaries'
+  default_prompt: 'Use $bassist-refactor-summary to summarize this refactor with outcomes, before/after state, benefits, and follow-up plans.'
