@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Bassist Writing Style'
+  short_description: 'Match writing structure to the reader task'
+  default_prompt: 'Use $bassist-writing-style to draft or revise this content for its reader, format, and immediate purpose.'
