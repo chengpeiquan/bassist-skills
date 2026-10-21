@@ -1,12 +1,14 @@
 ---
 name: bassist-product-design
-description: Product requirement design workflow for turning fuzzy product ideas, feature requests, stakeholder asks, or existing PRDs into clear, aligned, implementable, and testable requirement designs. Use when drafting or reviewing PRDs, feature specs, product plans, requirement documents, user flows, acceptance criteria, or when a product request is ambiguous and needs structured analysis before engineering work.
+description: Product requirement design workflow for turning fuzzy product ideas, feature requests, stakeholder asks, or existing PRDs into clear, aligned, implementable, and testable requirement designs. Use when drafting or reviewing PRDs, feature specs, product plans, requirement documents, user flows, acceptance criteria, planning or building an interactive product prototype, or when a product request is ambiguous and needs structured analysis before engineering work.
 ---
 
 # Bassist Product Design
 
 Use this skill to convert an unclear product request into a requirement design
 that product, engineering, design, QA, operations, and stakeholders can align on.
+When the requested deliverable is an interactive prototype, carry the agreed
+design into the target repository using its engineering conventions.
 
 ## Operating Principles
 
@@ -131,6 +133,10 @@ Choose the smallest output that satisfies the user request:
   criteria, then provide a concise improvement plan.
 - **Clarification**: Ask the next most important question when the requirement
   cannot be responsibly drafted.
+- **Interactive prototype**: Design or implement the requested interaction slice
+  in the chosen repository. Read [Interactive Prototypes](references/interactive-prototypes.md)
+  for source alignment, scope, implementation handoff, and review evidence.
+  A PRD-only request does not activate this mode.
 - **Rewrite**: Improve an existing document while preserving its intent and
   calling out any changed assumptions.
 

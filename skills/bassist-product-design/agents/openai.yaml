@@ -1,4 +1,4 @@
 interface:
   display_name: 'Bassist Product Design'
-  short_description: 'Turn fuzzy product ideas into aligned PRDs'
+  short_description: 'Design clear requirements and interactive prototypes'
   default_prompt: 'Use $bassist-product-design to turn this product idea into a clear, aligned requirement design.'
