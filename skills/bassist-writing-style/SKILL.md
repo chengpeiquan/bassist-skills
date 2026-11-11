@@ -29,13 +29,24 @@ specific skill owns the structure when one is named or clearly applies.
 
 - Preserve the source's purpose, register, familiar wording, and useful sentence
   rhythm. Retain passages the user has endorsed. Start with local edits; rewrite
-  the structure only when the reader cannot follow the existing one.
+  the structure when the reader cannot follow it or the user requests compression.
 - Use natural written language. In Chinese engineering writing, sound like a
   colleague explaining what happened. Keep technical terms precise and let the
   surrounding sentences stay ordinary.
 - Keep the original level of detail unless the task asks for expansion or
   compression. Remove repetition, filler, and unsupported framing. Do not remove
   a sentence merely because it contains context or a transition.
+- When compression is requested, merge repeated sections, centralize shared
+  rules, and remove repeated explanations within the domain skill's structure.
+  Preserve the intended behavior, scope, and acceptance results, including
+  meaningful exceptions. Remove restatements and consequences already conveyed
+  by a clear rule or established convention; retain applicable source links.
+- State a clear rule directly. Do not append a list of what it does not mean
+  unless a real ambiguity or confirmed exception requires that distinction.
+- Apply the user's editorial correction to the same kind of problem within the
+  requested scope. Keep accepted content as the baseline and preserve unrelated
+  material. When repairing an over-deletion, restore the relevant content without
+  adding new explanations or reviving references known to be obsolete.
 - For code-backed technical writing, treat the current branch implementation as
   the authority for behavior. Inspect the repository, branch, relevant source,
   tests, feature flags, and current diff before describing what is implemented.
@@ -47,6 +58,10 @@ specific skill owns the structure when one is named or clearly applies.
   or an explicitly supplied document. If the branch cannot be inspected, keep
   the wording at the supplied level and mark implementation details as
   unverified.
+- Evidence establishes accuracy; inclusion also requires relevance to the user's
+  request and the deliverable. Do not copy incidental source details or temporary
+  project status into a PRD merely because they are documented. Keep verification
+  notes in the response when they are useful, without expanding the artifact.
 - Separate product requirements, technical decisions, observed behavior, and
   later consequences. Attribute each claim to evidence. A requirement to support
   subtitle styling does not establish why a rendering implementation was chosen.

@@ -12,8 +12,9 @@ design into the target repository using its engineering conventions.
 
 ## Operating Principles
 
-- Treat the user's first statement as a starting point, not the final
-  requirement.
+- For an exploratory request, clarify the problem before designing a solution.
+  For editing or correction, treat confirmed decisions and accepted content as
+  the baseline; do not reopen the requirement analysis by default.
 - Separate the original problem from the proposed solution.
 - Prefer explicit goals, constraints, scope boundaries, flows, states, and
   acceptance criteria over generic statements like "optimize experience".
@@ -22,7 +23,43 @@ design into the target repository using its engineering conventions.
 - Ask concise clarifying questions when missing information would change the
   requirement. If the user wants a first draft, make assumptions and label them.
 
+## Product Detail Boundary
+
+- Write the product decisions needed for this change: user goals, behavior,
+  meaningful constraints, and observable results. Leave implementation choices
+  to engineering; involve the PM when a concrete tradeoff changes experience,
+  scope, cost, or delivery.
+- Before adding a rule, check whether it is part of the confirmed change or an
+  indispensable product decision for that change. Technical plausibility or
+  testability alone does not justify inclusion. Do not turn consequences already
+  implied by the main rule, existing behavior, or engineering safeguards into
+  separate requirements. If a supplement could reasonably be read as a new
+  capability or acceptance obligation outside the agreed scope, omit it; raise
+  a concrete unresolved conflict for discussion instead of silently deciding it.
+- Use the team's established terminology and conventions, including those the
+  user explicitly confirms. Explain a term only when an actual ambiguity could
+  change the product result. Do not enumerate hypothetical interpretations or
+  restate the inverse of an already clear rule.
+- For example, when local persistence is an established convention, “设置按本机
+  保存” is sufficient. Do not append account, server, browser, or storage details
+  unless a confirmed exception or unresolved product decision requires them.
+- Include abnormal flows supported by the actual scenario or a confirmed risk.
+  A theoretical technical failure alone does not justify adding disabled states,
+  messages, retries, or fallback features. Raise a concrete uncertainty for
+  engineering review before prescribing new user behavior.
+- For incremental requirements, describe the changes and retain applicable
+  references to existing behavior. Avoid copying already shipped rules into the
+  new specification. When a technical source governs a decision, extract the
+  relevant behavior; deployment status, debugging notes, and research history
+  belong only in deliverables that need them.
+
 ## Workflow
+
+Select the output mode before applying this workflow. For an edit, use only the
+checks relevant to the requested change. Use the workflow as an internal analysis
+checklist. Write only the findings,
+decisions, and unresolved questions relevant to the requested scope; checklist
+items and reviewer roles do not each need a section in the deliverable.
 
 ### 1. Requirement Analysis
 
@@ -63,7 +100,7 @@ Use a pyramid structure: user group -> module -> function -> rule/state.
 
 Design both normal and abnormal paths.
 
-For each important module, cover:
+For each important module, consider the applicable paths:
 
 - Happy path
 - Empty state
@@ -79,7 +116,8 @@ more readable than prose.
 
 ### 4. Detail Completion
 
-Fill the details that make the requirement implementable and testable.
+Fill missing product decisions that affect implementation or acceptance, at the
+depth defined in Product Detail Boundary.
 
 Cover relevant items:
 
@@ -105,8 +143,8 @@ Re-read the design from multiple roles before presenting it as ready.
 Check as:
 
 - Product: Does the proposal still solve the original problem?
-- Engineering: Can the behavior be implemented without guessing?
-- QA: Can test cases be written from the document?
+- Engineering: Are product decisions clear enough to design the implementation?
+- QA: Are the changed behaviors and expected results observable?
 - Design: Are information hierarchy and states clear enough to design screens?
 - Operations or support: Are failure handling, rollback, and user communication
   covered when needed?
@@ -116,14 +154,65 @@ Flag:
 
 - Ambiguous words such as "optimize", "simple", "friendly", "fast", "support",
   or "etc." when they carry unspoken requirements.
-- Missing abnormal paths.
-- Missing acceptance criteria.
+- Missing handling for relevant, evidenced abnormal paths.
+- Changed behavior with no observable acceptance result.
+- Added wording that creates an unrequested implementation or acceptance
+  obligation. Check for accidental scope expansion as well as missing decisions.
 - Unclear scope boundaries.
-- Multiple reasonable interpretations.
+- Competing interpretations that materially change the product result.
 - High-cost work with weak value evidence.
 - Design that drifts away from the original goal.
 
 ## Output Modes
+
+### Document density
+
+- Give each rule one primary location, close to its function or state. Other
+  flows and entry points reference that rule and describe only their differences.
+- State shared save, cancel, validation, and failure behavior once when it is
+  needed. Rely on established conventions without restating their ordinary
+  consequences. Expand confirmed local exceptions that change product behavior.
+- Keep product behavior, constraints, and observable outcomes in the PRD. Move
+  implementation mechanisms to a technical design unless they are confirmed
+  constraints needed for a product decision; identify their source when retained.
+- Keep requirements directly testable. Separate acceptance criteria should add
+  verification conditions or cross-feature outcomes and reference existing rules,
+  rather than repeat the functional description as a second specification.
+- Before delivery, merge repeated background and rules, remove empty or irrelevant
+  sections, and check that compression preserves conditions, limits, exceptions,
+  and unresolved decisions. Do not target an arbitrary word count.
+
+### PRD heading numbering
+
+- Keep document framework headings such as Background, Scope, and Requirement
+  Details unnumbered. In a multi-module PRD, start numbering within Requirement
+  Details: modules use `1.`, `2.`; their feature headings use `1.1`, `1.2`.
+  Use a trailing period only for the first level, and one space between the
+  number and title: `1. Module`, `1.1 Feature` (not `1.1. Feature`).
+- Limit heading numbers to two levels. Entry points, interactions, states, and
+  business rules below a feature use unnumbered subheadings or lists; do not
+  extend numbering to `1.1.1`. Use ordered lists for actual sequential steps.
+- Keep native heading levels for the document hierarchy. Numbers provide
+  navigation in document order, not priority or implementation sequence. For
+  lasting references, include the feature title or section link.
+- A short, single-feature PRD can stay unnumbered. Do not create extra grouping
+  merely to fit this scheme. When editing an existing document, apply numbering
+  within the authorized scope; the user's explicit format takes precedence.
+
+Example outline:
+
+```text
+需求背景
+需求范围
+需求详情
+  1. App + TV 特性
+    1.1 缓存设置
+    1.2 双击快进 / 快退
+  2. 播放优化
+    2.1 网盘播放优化
+```
+
+### Mode selection
 
 Choose the smallest output that satisfies the user request:
 
@@ -137,8 +226,10 @@ Choose the smallest output that satisfies the user request:
   in the chosen repository. Read [Interactive Prototypes](references/interactive-prototypes.md)
   for source alignment, scope, implementation handoff, and review evidence.
   A PRD-only request does not activate this mode.
-- **Rewrite**: Improve an existing document while preserving its intent and
-  calling out any changed assumptions.
+- **Rewrite or correction**: Improve the requested content against the accepted
+  baseline. Do not fill unrelated checklist gaps or introduce new requirements.
+  Preserve applicable source links when removing repeated explanations. Check
+  additions, deletions, and moves against the requested scope before delivery.
 
 When the request is complex, read
 `references/five-step-product-design.md` for the expanded checklist and output
