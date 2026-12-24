@@ -75,9 +75,12 @@ Avoid adding settings, actions, warnings, and helper copy without a product reas
 
 Make the core path observable with representative mock data and meaningful state
 changes. Include the relevant empty, loading, invalid, failure, cancellation, and
-permission states. Keep simulated operations distinct from live effects; reference
-access is not permission to alter the real product. An implementation request does
-not itself authorize publishing, deploying, messaging reviewers, or changing accounts.
+permission states. Keep user-facing UI copy, loading indicators, error messages,
+tooltips, and placeholder artwork action-oriented and neutral; do not leak
+internal architecture or infrastructure terms from specs into the interface. Keep
+simulated operations distinct from live effects; reference access is not
+permission to alter the real product. An implementation request does not itself
+authorize publishing, deploying, messaging reviewers, or changing accounts.
 
 Keep private product rules, screenshots, internal links, credentials, and deployment
 configuration out of this reusable Skill. Store appropriate product evidence in the
@@ -97,6 +100,13 @@ platform conventions.
 - **Forms:** Put validation feedback next to the responsible field, preserve
   input after failure, and keep cancellation from saving changes. Check visible
   focus and clipping, not just whether an input accepts text.
+- **Search and lookup dialogs:** For manual lookup flows backed by external or
+  metered APIs, avoid auto-querying or pre-filling potentially stale values on
+  open unless explicitly requested. Keep dialog height fixed across idle,
+  loading, empty, and populated states to prevent layout jump, leave the
+  pre-search area clean without redundant instructional boxes, preserve existing
+  results when switching query modes until a new search is submitted, and allow
+  clicking a selected single-select item again to deselect when appropriate.
 - **Navigation:** Verify where a newly opened detail starts and what returning
   restores. In a conventional list/detail flow, start new details at the top and
   retain the list's position and relevant filters on return unless the agreed

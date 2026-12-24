@@ -40,9 +40,10 @@ design into the target repository using its engineering conventions.
   user explicitly confirms. Explain a term only when an actual ambiguity could
   change the product result. Do not enumerate hypothetical interpretations or
   restate the inverse of an already clear rule.
-- For example, when local persistence is an established convention, “设置按本机
-  保存” is sufficient. Do not append account, server, browser, or storage details
-  unless a confirmed exception or unresolved product decision requires them.
+- For example, when local persistence is an established convention, "Settings are
+  saved per device" is sufficient. Do not append account, server, browser, or
+  storage details unless a confirmed exception or unresolved product decision
+  requires them.
 - Include abnormal flows supported by the actual scenario or a confirmed risk.
   A theoretical technical failure alone does not justify adding disabled states,
   messages, retries, or fallback features. Raise a concrete uncertainty for
@@ -136,6 +137,14 @@ Cover relevant items:
 Keep the detail close to the relevant function or state. Avoid dumping all notes
 into a disconnected appendix.
 
+- Verify cross-platform interaction and capability boundaries: when pointer-based
+  surfaces rely on hover overlays or exposed card actions, explicitly define the
+  touch/compact equivalent instead of merging them into one vague entry rule; do
+  not assume a platform-specific capability applies to every client.
+- Keep user-facing copy, loading states, errors, and labels action-oriented and
+  neutral; do not leak internal architecture, infrastructure, or implementation
+  terms from technical specs into UI copy.
+
 ### 5. Alignment Check
 
 Re-read the design from multiple roles before presenting it as ready.
@@ -169,6 +178,10 @@ Flag:
 
 - Give each rule one primary location, close to its function or state. Other
   flows and entry points reference that rule and describe only their differences.
+- Keep each bullet to one primary conclusion for human scannability. When a rule
+  includes platform differences, enumerated scopes, exceptions, or examples,
+  break them into nested sub-bullets instead of packing them into one long
+  semicolon-separated or parenthetical sentence.
 - State shared save, cancel, validation, and failure behavior once when it is
   needed. Rely on established conventions without restating their ordinary
   consequences. Expand confirmed local exceptions that change product behavior.
@@ -202,14 +215,14 @@ Flag:
 Example outline:
 
 ```text
-需求背景
-需求范围
-需求详情
-  1. App + TV 特性
-    1.1 缓存设置
-    1.2 双击快进 / 快退
-  2. 播放优化
-    2.1 网盘播放优化
+Background
+Scope
+Requirement Details
+  1. Workspace Settings
+    1.1 Notification Preferences
+    1.2 Keyboard Shortcuts
+  2. Export and Sharing
+    2.1 CSV Report Export
 ```
 
 ### Mode selection
